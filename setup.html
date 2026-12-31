@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पहल — सेटअप</title>
+<style>
+  :root{--brand:#0f766e;--line:#e7e2d9;--muted:#78716c}
+  *{box-sizing:border-box}
+  body{margin:0;background:#faf7f2;color:#1c1917;font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:1.4rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+  .step h2{font-size:1rem;margin:0 0 8px}
+  .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:.85rem;margin-right:8px;vertical-align:middle}
+  code{background:#f2eee7;padding:1px 6px;border-radius:6px;font-size:.9em}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:4px 0;font-size:.94rem}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--brand);color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .warn{background:#fef3e2;border:1px solid #f6dfc0;color:#7c4a12;border-radius:12px;padding:10px 14px;font-size:.88rem;margin-top:10px}
+  .ok{background:#e8f5ec;border:1px solid #cfe8d8;color:#14532d;border-radius:12px;padding:10px 14px;font-size:.88rem;margin-top:10px}
+  textarea{width:100%;height:160px;font-family:ui-monospace,monospace;font-size:.8rem;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>पहल — एक बार का सेटअप</h1>
+  <p class="sub">यह 5 मिनट का काम है और पैसा नहीं लगता। इसके बाद ऐप हमेशा चलेगा।</p>
+
+  <div class="step">
+    <h2><span class="n">1</span>स्क्रिप्ट कॉपी करो</h2>
+    <p style="font-size:.94rem">नीचे वाला बटन दबाओ। पूरा कोड कॉपी हो जाएगा।</p>
+    <button class="btn" id="copyBtn">कोड कॉपी करो</button>
+    <div class="ok" id="copied" hidden>कॉपी हो गया ✓</div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;color:var(--muted);font-size:.88rem">कोड देखना है?</summary>
+      <textarea id="codeBox" readonly>लोड हो रहा है…</textarea>
+    </details>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">2</span>Google Apps Script खोलो</h2>
+    <ol>
+      <li>अपने फ़ोन या लैपटॉप पर <code>script.google.com</code> खोलो — उसी Gmail से जिससे ऐप चलाना है।</li>
+      <li><b>New project</b> दबाओ।</li>
+      <li>अंदर जो <code>function myFunction() {}</code> लिखा है, उसे पूरा मिटाओ और कॉपी किया हुआ कोड पेस्ट करो।</li>
+      <li>ऊपर 💾 (Save) दबाओ।</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">3</span>एक बार <code>setup</code> चलाओ</h2>
+    <ol>
+      <li>ऊपर फ़ंक्शन के नाम वाली जगह <code>setup</code> चुनो।</li>
+      <li><b>Run</b> दबाओ।</li>
+      <li>Google परमिशन माँगेगा: <b>Review permissions</b> → अपना अकाउंट चुनो → <b>Advanced</b> → <b>Go to (unsafe)</b> → <b>Allow</b>.</li>
+      <li>नीचे <b>Execution log</b> में दो चीज़ें दिखेंगी: एक Google Sheet का लिंक, और <b>मालिक कोड</b> (जैसे <code>PAHAL-XXXX-XXXX</code>)। दोनों कहीं लिख लो।</li>
+    </ol>
+    <div class="warn">"unsafe" लिखा आता है क्योंकि यह स्क्रिप्ट Google ने जाँची नहीं है — यह तुम्हारी अपनी ही स्क्रिप्ट है, तुम्हारे ही अकाउंट में चलती है। यह डरने की बात नहीं है।</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">4</span>Web app के तौर पर पब्लिश करो</h2>
+    <ol>
+      <li>ऊपर दाईं तरफ़ <b>Deploy</b> → <b>New deployment</b> दबाओ।</li>
+      <li>⚙️ (gear) दबाकर <b>Web app</b> चुनो।</li>
+      <li><b>Execute as</b> = <b>Me</b> रखो।</li>
+      <li><b>Who has access</b> = <b>Anyone</b> रखो।</li>
+      <li><b>Deploy</b> दबाओ → जो <b>Web app URL</b> मिले (आखिर में <code>/exec</code>), उसे कॉपी करो।</li>
+    </ol>
+    <div class="ok">यह URL किसी को भी न देना — यही ऐप का बैकएंड है। बस Instinct को भेज दो।</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">5</span>Instinct को URL भेजो</h2>
+    <p style="font-size:.94rem">जो <code>/exec</code> वाला URL मिला है, वह Instinct को भेज दो। वह उसे ऐप में जोड़ देगा और ऐप चालू हो जाएगा।</p>
+    <p style="font-size:.94rem">फिर ऐप में ऊपर दाईं तरफ़ ⚙️ दबाकर <b>मालिक कोड</b> डालो — पोस्ट करना शुरू कर सकोगे।</p>
+  </div>
+</div>
+
+<script>
+  var box = document.getElementById('codeBox');
+  fetch('Code.gs').then(function (r) { return r.text(); }).then(function (t) {
+    box.value = t;
+  }).catch(function () { box.value = 'कोड लोड नहीं हुआ। GitHub पर Code.gs फाइल से कॉपी करो।'; });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var text = box.value;
+    function done() { document.getElementById('copied').hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { box.select(); document.execCommand('copy'); done(); });
+    } else {
+      box.select(); document.execCommand('copy'); done();
+    }
+  });
+</script>
+</body>
+</html>
